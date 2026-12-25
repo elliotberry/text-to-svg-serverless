@@ -1,6 +1,11 @@
-build/
-
-### Node.js ###
-
-/package-lock.json
-/node_modules/
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+*.log
+.DS_Store
+fonts/ipag.bin

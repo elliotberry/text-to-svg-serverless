@@ -1,28 +1,59 @@
 {
-  "name": "text-to-svg",
-  "version": "3.1.5",
-  "description": "Convert text to SVG path without native dependence.",
-  "main": "./index.js",
- 
-  "scripts": {
-   
-  },
-
-  "keywords": [
-    "fonts",
-    "glyph",
-    "graphics",
-    "SVG",
-    "text",
-    "vector"
-  ],
-  "author": "Hideki Shiro",
-  "license": "MIT",
-
-  "dependencies": {
-    "opentype.js": "1.3.4"
-  },
-  "devDependencies": {
-
-  }
+	"name": "text-to-svg-serverless",
+	"version": "3.1.5",
+	"private": true,
+	"description": "Convert text to SVG path without native dependence, including on Cloudflare Workers.",
+	"keywords": [
+		"SVG",
+		"cloudflare",
+		"fonts",
+		"glyph",
+		"graphics",
+		"text",
+		"vector",
+		"workers"
+	],
+	"license": "MIT",
+	"author": "Hideki Shiro",
+	"type": "module",
+	"main": "./src/text-to-svg.js",
+	"exports": {
+		".": "./src/text-to-svg.js"
+	},
+	"scripts": {
+		"prepare:font": "node scripts/copy-font.mjs",
+		"postinstall": "node scripts/copy-font.mjs",
+		"dev": "node scripts/copy-font.mjs && cf dev",
+		"build": "node scripts/copy-font.mjs && cf build",
+		"deploy": "node scripts/copy-font.mjs && cf deploy",
+		"check": "cf workers types && vp check",
+		"format": "vp fmt",
+		"test": "node scripts/copy-font.mjs && vp test --config vitest.library.config.ts && vp test",
+		"typecheck": "cf workers types && vp check --no-fmt --no-lint"
+	},
+	"dependencies": {
+		"opentype.js": "2.0.2"
+	},
+	"devDependencies": {
+		"@cloudflare/oxlint-config": "0.3.0",
+		"@cloudflare/vite-plugin": "^2.0.0",
+		"@cloudflare/vitest-plugin": "^1.8.3",
+		"@types/node": "^26.6.12",
+		"cf": "^1.4.0",
+		"typescript": "^7.0.2",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+		"vite-plus": "1.10.0",
+		"vitest": "5.1.2"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": "^22.19.0 || ^24.11.0 || >=26.0.0"
+	},
+	"allowScripts": {
+		"workerd@1.20261217.1": true,
+		"esbuild@0.28.2": true
+	}
 }
